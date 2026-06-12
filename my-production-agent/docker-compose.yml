@@ -1,0 +1,34 @@
+version: "3.8"
+
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000-8005:8000" # Cho phép scale lên nhiều port local khác nhau nếu cần
+    environment:
+      - ENVIRONMENT=development
+      - REDIS_URL=redis://redis:6379/0
+      - AGENT_API_KEY=dev-key-change-me
+      - ALLOWED_ORIGINS=*
+    depends_on:
+      redis:
+        condition: service_healthy
+    # Tự động restart nếu container chết
+    restart: unless-stopped
+
+volumes:
+  redis_data:

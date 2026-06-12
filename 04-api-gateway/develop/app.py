@@ -25,6 +25,9 @@ import os
 from fastapi import FastAPI, HTTPException, Security, Depends, Request
 from fastapi.security.api_key import APIKeyHeader
 import uvicorn
+import sys
+import os
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')))
 from utils.mock_llm import ask
 
 app = FastAPI(title="Agent with API Key Auth")

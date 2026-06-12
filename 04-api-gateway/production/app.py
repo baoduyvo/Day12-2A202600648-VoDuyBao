@@ -38,6 +38,9 @@ import uvicorn
 from auth import verify_token, authenticate_user, create_token
 from rate_limiter import rate_limiter_user, rate_limiter_admin
 from cost_guard import cost_guard
+import sys
+import os
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')))
 from utils.mock_llm import ask
 
 logging.basicConfig(level=logging.INFO)
